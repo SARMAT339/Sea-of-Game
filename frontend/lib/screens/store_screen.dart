@@ -8,6 +8,8 @@ import 'game_details_screen.dart';
 import '../services/cart_service.dart';
 import 'cart_screen.dart';
 
+import 'profile_screen.dart';
+
 class StoreScreen extends StatefulWidget {
   const StoreScreen({super.key});
 
@@ -234,7 +236,18 @@ class _StoreScreenState extends State<StoreScreen> {
           const SizedBox(width: 8),
           IconButton(
             tooltip: 'Профиль',
-            onPressed: () {},
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ProfileScreen(),
+                ),
+              );
+
+              if (mounted) {
+                setState(() {});
+              }
+            },
             icon: const Icon(
               Icons.account_circle_outlined,
               color: Colors.white70,
